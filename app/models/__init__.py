@@ -1,0 +1,1 @@
+from .models import Documento  # Importa los modelos desde models.py

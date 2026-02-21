@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigiPlus - Reportes</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    body { background-color:#f5f7fb; }
+    .page-title { color:#0d6efd; font-weight:700; }
+    .section-title { color:#0d6efd; font-weight:600; }
+    .card-bordered { border: 1.8px solid #0d6efd; border-radius:14px; }
+    .small-muted { font-size:.88rem; color:#6c757d; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+
+<body>
+<div class="container-fluid py-4">
+
+  <div class="text-center mb-4">
+    <h2 class="page-title">Módulo de Reportes</h2>
+    <p class="small-muted">Genera reportes por rango de fechas y descárgalos en Excel</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="row justify-content-center mb-3">
+        <div class="col-xl-10">
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="row justify-content-center">
+    <div class="col-xl-10">
+
+      <div class="row g-4">
+
+        <!-- 1) Rendimiento -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm card-bordered h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-speedometer2 text-primary"></i>
+                <h5 class="section-title mb-0">Reporte de rendimiento del sistema</h5>
+              </div>
+              <div class="small-muted mb-3">
+                Tiempo de uso, usuarios simultáneos, CPU/RAM/Procesos y Disco (si está disponible), almacenamiento (estimado).
+              </div>
+
+              <form class="row g-2" method="GET" action="{{ url_for('login_bp.reportes_generar') }}">
+                <input type="hidden" name="type" value="performance">
+                <div class="col-6">
+                  <label class="form-label small">Desde</label>
+                  <input type="date" class="form-control form-control-sm" name="date_from" value="{{ date_from_str }}">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hasta</label>
+                  <input type="date" class="form-control form-control-sm" name="date_to" value="{{ date_to_str }}">
+                </div>
+                <div class="col-12 d-grid mt-2">
+                  <button class="btn btn-primary btn-sm"><i class="bi bi-gear"></i> Generar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) Digitalizaciones / Subidas -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm card-bordered h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-arrow-up text-primary"></i>
+                <h5 class="section-title mb-0">Reporte de digitalizaciones y almacenamiento</h5>
+              </div>
+              <div class="small-muted mb-3">
+                Digitalizaciones (eventos) + documentos subidos (nube). Incluye detalle: categoría, código, fecha de subida.
+              </div>
+
+              <form class="row g-2" method="GET" action="{{ url_for('login_bp.reportes_generar') }}">
+                <input type="hidden" name="type" value="digitalizaciones">
+                <div class="col-6">
+                  <label class="form-label small">Desde</label>
+                  <input type="date" class="form-control form-control-sm" name="date_from" value="{{ date_from_str }}">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hasta</label>
+                  <input type="date" class="form-control form-control-sm" name="date_to" value="{{ date_to_str }}">
+                </div>
+                <div class="col-12 d-grid mt-2">
+                  <button class="btn btn-primary btn-sm"><i class="bi bi-clipboard-data"></i> Generar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3) Errores -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm card-bordered h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-exclamation-triangle text-primary"></i>
+                <h5 class="section-title mb-0">Reporte de errores del sistema</h5>
+              </div>
+              <div class="small-muted mb-3">
+                Excepciones capturadas durante requests (no incluye caídas totales del servidor).
+              </div>
+
+              <form class="row g-2" method="GET" action="{{ url_for('login_bp.reportes_generar') }}">
+                <input type="hidden" name="type" value="errores">
+                <div class="col-6">
+                  <label class="form-label small">Desde</label>
+                  <input type="date" class="form-control form-control-sm" name="date_from" value="{{ date_from_str }}">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hasta</label>
+                  <input type="date" class="form-control form-control-sm" name="date_to" value="{{ date_to_str }}">
+                </div>
+                <div class="col-12 d-grid mt-2">
+                  <button class="btn btn-primary btn-sm"><i class="bi bi-bug"></i> Generar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4) Anomalías -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm card-bordered h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-shield-check text-primary"></i>
+                <h5 class="section-title mb-0">Reporte de anomalías en digitalización</h5>
+              </div>
+              <div class="small-muted mb-3">
+                Duplicados, entregas atrasadas (creación vs subida) y posibles documentos “perdidos”.
+              </div>
+
+              <form class="row g-2" method="GET" action="{{ url_for('login_bp.reportes_generar') }}">
+                <input type="hidden" name="type" value="anomalias">
+                <div class="col-6">
+                  <label class="form-label small">Desde</label>
+                  <input type="date" class="form-control form-control-sm" name="date_from" value="{{ date_from_str }}">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hasta</label>
+                  <input type="date" class="form-control form-control-sm" name="date_to" value="{{ date_to_str }}">
+                </div>
+                <div class="col-12 d-grid mt-2">
+                  <button class="btn btn-primary btn-sm"><i class="bi bi-search"></i> Generar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESULTADOS -->
+      {% if report_type and report_payload %}
+        <div class="card shadow-sm mt-4">
+          <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h5 class="mb-0">Resultado del reporte: <span class="text-primary">{{ report_type }}</span></h5>
+
+              <a class="btn btn-outline-primary btn-sm"
+                 href="{{ url_for('login_bp.reportes_download', type=report_type, date_from=date_from_str, date_to=date_to_str) }}">
+                <i class="bi bi-download"></i> Descargar Excel
+              </a>
+            </div>
+
+            <div class="small-muted mb-3">
+              Rango: <span class="mono">{{ date_from_str or "-" }}</span> a <span class="mono">{{ date_to_str or "-" }}</span>
+            </div>
+
+            {% if report_type == "performance" %}
+              <h6 class="section-title">Resumen</h6>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                  <tbody>
+                  {% for k, v in report_payload.summary.items() %}
+                    <tr>
+                      <td class="small-muted">{{ k }}</td>
+                      <td class="mono">{{ v }}</td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <h6 class="section-title mt-3">Métricas</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle">
+                  <thead class="table-light">
+                    <tr><th>Métrica</th><th>Valor</th></tr>
+                  </thead>
+                  <tbody>
+                    {% for r in report_payload.rows %}
+                      <tr>
+                        <td>{{ r.metric }}</td>
+                        <td class="mono">{{ r.value }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <h6 class="section-title mt-3">Uso por módulo (requests)</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle text-center">
+                  <thead class="table-light">
+                    <tr><th>Módulo</th><th>Requests</th></tr>
+                  </thead>
+                  <tbody>
+                    {% for r in report_payload.by_module %}
+                      <tr>
+                        <td>{{ r.module }}</td>
+                        <td class="mono">{{ r.requests }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.by_module is not defined or report_payload.by_module|length == 0 %}
+                      <tr><td colspan="2" class="small-muted">Sin datos en el rango</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+
+            {% elif report_type == "digitalizaciones" %}
+              <!-- (tu bloque original sin cambios) -->
+              <h6 class="section-title">Resumen</h6>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded">
+                    <div class="small-muted">Documentos digitalizados (eventos)</div>
+                    <div class="h5 mb-0">{{ report_payload.summary.digitalizados_count }}</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded">
+                    <div class="small-muted">Documentos subidos (nube)</div>
+                    <div class="h5 mb-0">{{ report_payload.summary.subidos_count }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="section-title">Detalle de subidas</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Código</th><th>Categoría</th><th>Título</th><th>Subido</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for r in report_payload.rows %}
+                      <tr>
+                        <td class="mono">{{ r.code }}</td>
+                        <td>{{ r.category }}</td>
+                        <td>{{ r.title }}</td>
+                        <td class="mono">{{ r.uploaded_at }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.rows|length == 0 %}
+                      <tr><td colspan="4" class="small-muted">Sin registros en el rango</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+
+            {% elif report_type == "errores" %}
+              <!-- (tu bloque original sin cambios) -->
+              <h6 class="section-title">Resumen</h6>
+              <div class="p-3 bg-light rounded mb-3">
+                <div class="small-muted">Errores registrados</div>
+                <div class="h5 mb-0">{{ report_payload.summary.errors_count }}</div>
+              </div>
+
+              <h6 class="section-title">Detalle</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle">
+                  <thead class="table-light">
+                    <tr><th>Fecha/Hora</th><th>Ruta</th><th>Tipo</th><th>Mensaje</th></tr>
+                  </thead>
+                  <tbody>
+                    {% for r in report_payload.rows %}
+                      <tr>
+                        <td class="mono">{{ r.ts }}</td>
+                        <td class="mono">{{ r.path }}</td>
+                        <td>{{ r.type }}</td>
+                        <td class="small-muted">{{ r.message }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.rows|length == 0 %}
+                      <tr><td colspan="4" class="small-muted">Sin errores en el rango</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+
+            {% elif report_type == "anomalias" %}
+              <!-- (tu bloque original sin cambios) -->
+              <h6 class="section-title">Resumen</h6>
+              <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                  <div class="p-3 bg-light rounded">
+                    <div class="small-muted">Duplicados</div>
+                    <div class="h5 mb-0">{{ report_payload.summary.duplicates_count }}</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 bg-light rounded">
+                    <div class="small-muted">Entregas atrasadas</div>
+                    <div class="h5 mb-0">{{ report_payload.summary.delayed_count }}</div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 bg-light rounded">
+                    <div class="small-muted">Posibles perdidos</div>
+                    <div class="h5 mb-0">{{ report_payload.summary.lost_count }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="section-title">Duplicados</h6>
+              <div class="table-responsive mb-3">
+                <table class="table table-sm table-hover align-middle">
+                  <thead class="table-light"><tr><th>Código</th><th>Título</th><th>Motivo</th></tr></thead>
+                  <tbody>
+                    {% for r in report_payload.duplicates %}
+                      <tr>
+                        <td class="mono">{{ r.code }}</td>
+                        <td>{{ r.title }}</td>
+                        <td class="small-muted">{{ r.reason }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.duplicates|length == 0 %}
+                      <tr><td colspan="3" class="small-muted">Sin duplicados detectados</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+
+              <h6 class="section-title">Entregas atrasadas</h6>
+              <div class="table-responsive mb-3">
+                <table class="table table-sm table-hover align-middle">
+                  <thead class="table-light"><tr><th>Código</th><th>Título</th><th>Creación</th><th>Subida</th><th>Días</th></tr></thead>
+                  <tbody>
+                    {% for r in report_payload.delayed %}
+                      <tr>
+                        <td class="mono">{{ r.code }}</td>
+                        <td>{{ r.title }}</td>
+                        <td class="mono">{{ r.created_date }}</td>
+                        <td class="mono">{{ r.uploaded_at }}</td>
+                        <td class="mono">{{ r.delay_days }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.delayed|length == 0 %}
+                      <tr><td colspan="5" class="small-muted">Sin atrasos detectados</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+
+              <h6 class="section-title">Posibles documentos perdidos</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle">
+                  <thead class="table-light"><tr><th>Código</th><th>Motivo</th></tr></thead>
+                  <tbody>
+                    {% for r in report_payload.lost %}
+                      <tr>
+                        <td class="mono">{{ r.code }}</td>
+                        <td class="small-muted">{{ r.reason }}</td>
+                      </tr>
+                    {% endfor %}
+                    {% if report_payload.lost|length == 0 %}
+                      <tr><td colspan="2" class="small-muted">Sin pérdidas detectadas</td></tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

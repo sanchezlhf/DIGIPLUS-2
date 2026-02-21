@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Digitalización</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+
+        .header-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 30px;
+        }
+
+        .instruction-box {
+            background-color: #f8f9fa;
+            border: 2px solid #0d6efd;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 700px;
+            text-align: left;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Esto asegura que el recuadro se centre horizontalmente */
+        }
+
+        .instruction-box h2 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        .instruction-box ol {
+            font-size: 1.1rem;
+        }
+
+        .instruction-box img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .modal-fullscreen-dark {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-fullscreen-dark img {
+            max-width: 90%;
+            max-height: 90vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center py-5">
+        <h1 class="header-title">MÓDULO DE DIGITALIZACIÓN - ¿CÓMO DIGITALIZAR?</h1>
+        <p>A CONTINUACIÓN, SE MOSTRARÁN LOS PASOS PARA ABRIR EL PROGRAMA NAPS2 DESDE LA BARRA DE TAREAS DE TU ORDENADOR Y COMENZAR A DIGITALIZAR LOS DOCUMENTOS:</p>
+        
+        <!-- Instrucciones -->
+        <div class="instruction-box mt-5">
+            <h2>Pasos para abrir NAPS2 desde la barra de tareas:</h2>
+            <ol>
+                <li><strong>Paso 1:</strong> Busca el ícono de NAPS2 en la barra de tareas. Este ícono debería estar anclado en la parte inferior de tu pantalla.</li>
+                <img src="{{ url_for('static', filename='img/barradetareas.png') }}" alt="Barra de Tareas con acceso a NAPS2">
+
+                <li><strong>Paso 2:</strong> Haz clic en el ícono de NAPS2 para abrir el programa de escaneo.</li>
+
+                <li><strong>Paso 3:</strong> Una vez que NAPS2 esté abierto, selecciona el tipo de escaneo y configura las opciones según tus necesidades.</li>
+
+                <li><strong>Paso 4:</strong> Haz clic en el botón de "Escanear" para comenzar el proceso de digitalización de tus documentos.</li>
+                <img src="{{ url_for('static', filename='img/naps2.png') }}" alt="Interfaz de NAPS2">
+
+                <li><strong>Paso 5:</strong> Después de escanear, guarda el archivo en el formato que prefieras * De preferencia en formato PDF.</li>
+            </ol>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</body>
+</html>

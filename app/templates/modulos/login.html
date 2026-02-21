@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de sesión</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+     <!-- Diseño -->
+    <style>
+        body {
+            background-color: #fafafa;
+        }
+
+        .form-container {
+            border: 2px solid #0d6efd;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            background-color: white;
+            width: 100%;
+            max-width: 400px;
+            min-height: 340px;
+        }
+
+        .welcome-title {
+            font-size: 2.7rem;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-top: 40px;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .side-logo {
+            max-height: 300px;
+            opacity: 0.9;
+        }
+
+        .footer-logo {
+            margin-top: 40px;
+            max-width: 220px;
+        }
+
+        .full-height-row {
+            min-height: 60vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-flex flex-column align-items-center justify-content-start">
+
+        <!-- Encabezado -->
+        <div class="text-center">
+            <h1 class="welcome-title">BIENVENIDO A DIGIPLUS</h1>
+            <p class="welcome-subtitle">TU SISTEMA DE GESTIÓN DOCUMENTAL MEJORADO</p>
+        </div>
+
+        <div class="row full-height-row w-100 justify-content-center align-items-center">
+
+            <!-- logo izquierdo -->
+            <div class="col-md-3 d-flex justify-content-center align-items-center">
+                <img src="{{ url_for('static', filename='img/logodoculink.png') }}" class="side-logo" alt="Logo Doculink">
+            </div>
+
+            <!-- Formulario inicio de sesión -->
+            <div class="col-md-6 d-flex justify-content-center">
+                <div class="form-container text-center">
+                    <h5 class="mb-4 fw-bold">Inicio de sesión</h5>
+                    <form method="POST">
+                        <div class="mb-3 text-start">
+                            <label for="usuario" class="form-label">Usuario</label>
+                            <input type="text" class="form-control" id="usuario" name="usuario" required>
+                        </div>
+                        <div class="mb-3 text-start">
+                            <label for="contrasena" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- logo derecha -->
+            <div class="col-md-3 d-flex justify-content-center align-items-center">
+                <img src="{{ url_for('static', filename='img/logodoculink.png') }}" class="side-logo" alt="Logo Doculink">
+            </div>
+        </div>
+
+        <div class="text-center">
+            <img src="{{ url_for('static', filename='img/logodoculink.png') }}" class="footer-logo" alt="Logo Doculink">
+        </div>
+    </div>
+</body>
+</html>
